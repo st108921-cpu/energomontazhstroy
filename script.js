@@ -35,7 +35,10 @@ contactForm.addEventListener("submit", async (event) => {
       }
     });
 
-    if (response.ok) {
+    const result = await response.json();
+console.log("Ответ Formspree:", result);
+
+if (response.ok && result.ok) {
       formNote.textContent =
         "Спасибо! Ваша заявка успешно отправлена.";
       formNote.style.color = "green";
