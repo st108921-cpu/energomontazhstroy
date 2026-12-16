@@ -16,7 +16,42 @@ navigation.querySelectorAll("a").forEach((link) => {
 });
 
 // Демонстрационная обработка формы
+// Отправка заявок через Formspree
 const contactForm = document.getElementById("contactForm");
+const formNote = document.getElementById("formNote");
+
+contactForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  formNote.textContent = "Отправляем заявку...";
+  formNote.style.color = "#19385e";
+
+  try {
+    const response = await fetch(contactForm.action, {
+      method: "POST",
+      body: new FormData(contactForm),
+      headers: {
+        Accept: "application/json"
+      }
+    });
+
+    if (response.ok) {
+      formNote.textContent =
+        "Спасибо! Ваша заявка успешно отправлена.";
+      formNote.style.color = "green";
+
+      contactForm.reset();
+    } else {
+      formNote.textContent =
+        "Не удалось отправить заявку. Попробуйте ещё раз.";
+      formNote.style.color = "red";
+    }
+  } catch (error) {
+    formNote.textContent =
+      "Ошибка соединения. Проверьте интернет и попробуйте снова.";
+    formNote.style.color = "red";
+  }
+});
 // Загрузка услуг из JSON-файла
 async function loadServices() {
   try {
@@ -46,13 +81,3 @@ async function loadServices() {
 }
 
 loadServices();
-const formNote = document.getElementById("formNote");
-
-contactForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  formNote.textContent =
-    "Форма заполнена. Это демонстрация: данные пока не отправляются на сервер.";
-
-  formNote.style.color = "#19385e";
-});
