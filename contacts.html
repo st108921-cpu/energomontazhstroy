@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты — Энергомонтажстрой</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">ЭНЕРГОМОНТАЖСТРОЙ</a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="navigation" id="navigation">
+      <a href="index.html">Главная</a>
+      <a href="about.html">О компании</a>
+      <a href="services.html">Услуги</a>
+    </nav>
+  </div>
+</header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Контакты</h1>
+        <p>
+          Свяжитесь с ООО «Энергомонтажстрой»
+          для обсуждения сотрудничества.
+        </p>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact-container">
+        <div class="section-heading">
+          <span class="eyebrow">Обратная связь</span>
+          <h2>Обсудим сотрудничество</h2>
+          <p>Оставьте контактные данные и кратко опишите вашу задачу.</p>
+        </div>
+
+        <form class="contact-form" id="contactForm"
+          action="https://formspree.io/f/mljnlwpq"
+          method="POST">
+
+          <label for="company">Название организации</label>
+          <input id="company" name="company" type="text"
+            placeholder="Введите название организации" required>
+
+          <label for="person">Контактное лицо</label>
+          <input id="person" name="person" type="text"
+            placeholder="Ваше имя" required>
+
+          <label for="contactInfo">Телефон или e-mail</label>
+          <input id="contactInfo" name="contactInfo" type="text"
+            placeholder="Контактные данные" required>
+
+          <label for="message">Описание задачи</label>
+          <textarea id="message" name="message" rows="5"
+            placeholder="Расскажите, какие услуги вас интересуют"></textarea>
+
+          <button class="button form-button" type="submit">
+            Отправить заявку
+          </button>
+
+          <p class="form-note" id="formNote" aria-live="polite">
+            Оставьте заявку, и мы сможем обсудить сотрудничество.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+  <div class="container footer-grid footer-grid-simple">
+    <div class="footer-info">
+      <a href="index.html" class="footer-logo">ЭНЕРГОМОНТАЖСТРОЙ</a>
+      <p>Электромонтажные работы для организаций и предприятий.</p>
+    </div>
+
+    <div class="footer-contacts">
+      <h3>Контакты</h3>
+      <p>Телефон: уточняется</p>
+      <p>Электронная почта: уточняется</p>
+      <p>Адрес: уточняется</p>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© 2026 ООО «Энергомонтажстрой». Все права защищены.</p>
+  </div>
+</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

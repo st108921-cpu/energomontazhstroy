@@ -12,7 +12,7 @@
 
   <header class="header">
     <div class="container header-inner">
-      <a class="logo" href="#home">ЭНЕРГОМОНТАЖСТРОЙ</a>
+      <a class="logo" href="index.html">ЭНЕРГОМОНТАЖСТРОЙ</a>
 
       <button class="menu-toggle" id="menuToggle"
         aria-label="Открыть меню" aria-expanded="false">
@@ -20,16 +20,16 @@
       </button>
 
       <nav class="navigation" id="navigation">
-        <a href="#home">Главная</a>
-        <a href="#about">О компании</a>
-        <a href="#services">Услуги</a>
+        <a href="about.html">О компании</a>
+        <a href="services.html">Услуги</a>
         <a href="#advantages">Преимущества</a>
-        <a class="nav-button" href="#contact">Оставить заявку</a>
+        <a class="nav-button" href="contacts.html">Оставить заявку</a>
       </nav>
     </div>
   </header>
 
   <main>
+    <!-- Главный экран -->
     <section class="hero" id="home">
       <div class="container hero-content">
         <div class="hero-text">
@@ -40,17 +40,22 @@
             ориентированное на взаимодействие с организациями
             и предприятиями в сфере электромонтажных работ.
           </p>
-          <a class="button" href="#contact">Обсудить сотрудничество</a>
+          <a class="button" href="contacts.html">
+            Обсудить сотрудничество
+          </a>
         </div>
       </div>
     </section>
 
+    <!-- Краткое представление услуг -->
     <section class="section" id="services">
       <div class="container">
         <div class="section-heading">
           <span class="eyebrow">Направления деятельности</span>
           <h2>Наши услуги</h2>
-          <p>Основные направления деятельности ООО «Энергомонтажстрой».</p>
+          <p>
+            Основные направления деятельности ООО «Энергомонтажстрой».
+          </p>
         </div>
 
         <div class="services-grid">
@@ -60,7 +65,10 @@
               alt="Специалисты за технической работой">
             <div class="service-content">
               <h3>Электромонтажные работы</h3>
-              <p>Комплексное выполнение электромонтажных работ для организаций и предприятий.</p>
+              <p>
+                Комплексное выполнение электромонтажных работ
+                для организаций и предприятий.
+              </p>
             </div>
           </article>
 
@@ -70,23 +78,34 @@
               alt="Электрическая подстанция и линии электропередачи">
             <div class="service-content">
               <h3>Монтаж электрических сетей</h3>
-              <p>Проектирование и монтаж электрических сетей различной сложности.</p>
+              <p>
+                Монтаж электрических сетей с учётом особенностей объекта.
+              </p>
             </div>
           </article>
 
           <article class="service-card">
             <img
               src="images/Консультация по услугам.jpg"
-              alt="Специалист работает с электрическим оборудованием">
+              alt="Специалисты обсуждают технический проект">
             <div class="service-content">
               <h3>Консультация по услугам</h3>
-              <p>Профессиональная помощь и консультации по вопросам электромонтажных работ.</p>
+              <p>
+                Консультации по вопросам электромонтажных работ.
+              </p>
             </div>
           </article>
+        </div>
+
+        <div class="section-heading">
+          <a class="button" href="services.html">
+            Все услуги
+          </a>
         </div>
       </div>
     </section>
 
+    <!-- Преимущества -->
     <section class="section advantages" id="advantages">
       <div class="container">
         <div class="section-heading">
@@ -96,39 +115,53 @@
 
         <div class="advantages-grid">
           <article class="advantage">
-            <img class="advantage-image" src="images/reliability.png" alt="Надёжность">
+            <img class="advantage-image"
+              src="images/reliability.png" alt="Надёжность">
             <div>
               <h3>Надёжность</h3>
-              <p>Ответственный подход к выполнению работ и взаимодействию.</p>
+              <p>
+                Ответственный ход к выполнению работ и взаимодействию.
+              </p>
             </div>
           </article>
 
           <article class="advantage">
-            <img class="advantage-image" src="images/organizations.png" alt="Работа с организациями">
+            <img class="advantage-image"
+              src="images/organizations.png" alt="Работа с организациями">
             <div>
               <h3>Работа с организациями</h3>
-              <p>Ориентация на потребности корпоративных заказчиков.</p>
-            </div>
-          </article>
-          <article class="advantage">
-            <img class="advantage-image" src="images/professionalism.png" alt="Профессионализм">
-            <div>
-              <h3>Профессионализм</h3>
-              <p>Внимание к техническим задачам и особенностям проекта.</p>
+              <p>
+                Ориентация на потребности корпоративных заказчиков.
+              </p>
             </div>
           </article>
 
           <article class="advantage">
-            <img class="advantage-image" src="images/consultations.png" alt="Консультации">
+            <img class="advantage-image"
+              src="images/professionalism.png" alt="Профессионализм">
+            <div>
+              <h3>Профессионализм</h3>
+              <p>
+                Внимание к техническим задачам и особенностям проекта.
+              </p>
+            </div>
+          </article>
+
+          <article class="advantage">
+            <img class="advantage-image"
+              src="images/consultations.png" alt="Консультации">
             <div>
               <h3>Консультации</h3>
-              <p>Помощь в выборе подходящего направления услуг.</p>
+              <p>
+                Помощь в выборе подходящего направления услуг.
+              </p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- Краткая информация о компании -->
     <section class="section about" id="about">
       <div class="container about-grid">
         <div class="about-text">
@@ -145,7 +178,9 @@
             информации об услугах и обсуждении возможного
             сотрудничества.
           </p>
-          <a class="text-link" href="#contact">Связаться с нами →</a>
+          <a class="text-link" href="about.html">
+            Подробнее о компании →
+          </a>
         </div>
 
         <div class="about-image">
@@ -156,59 +191,41 @@
       </div>
     </section>
 
-    <section class="section contact" id="contact">
+    <!-- Переход к контактам -->
+    <section class="section contact">
       <div class="container contact-container">
         <div class="section-heading">
           <span class="eyebrow">Обратная связь</span>
           <h2>Обсудим сотрудничество</h2>
-          <p>Оставьте контактные данные и кратко опишите вашу задачу.</p>
-        </div>
-
-        <form class="contact-form" id="contactForm"
-        action="https://formspree.io/f/mljnlwpq"
-        method="POST">
-          <label for="company">Название организации</label>
-          <input id="company" name="company" type="text"
-            placeholder="Введите название организации" required>
-
-          <label for="person">Контактное лицо</label>
-          <input id="person" name="person" type="text"
-            placeholder="Ваше имя" required>
-
-          <label for="contactInfo">Телефон или e-mail</label>
-          <input id="contactInfo" name="contactInfo" type="text"
-            placeholder="Контактные данные" required>
-
-          <label for="message">Описание задачи</label>
-          <textarea id="message" name="message" rows="5"
-            placeholder="Расскажите, какие услуги вас интересуют"></textarea>
-
-          <button class="button form-button" type="submit">
-            Отправить заявку
-          </button>
-
-          <p class="form-note" id="formNote" aria-live="polite">
-            Демонстрационная форма учебного проекта.
+          <p>
+            Перейдите на страницу контактов и оставьте заявку.
           </p>
-        </form>
+          <a class="button" href="contacts.html">
+            Оставить заявку
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- Подвал сайта -->
   <footer class="footer">
     <div class="container footer-grid">
       <div>
-        <a class="footer-logo" href="#home">ЭНЕРГОМОНТАЖСТРОЙ</a>
-        <p>Электромонтажные работы для организаций и предприятий.</p>
+        <a class="footer-logo" href="index.html">
+          ЭНЕРГОМОНТАЖСТРОЙ
+        </a>
+        <p>
+          Электромонтажные работы для организаций и предприятий.
+        </p>
       </div>
 
       <div>
         <h3>Навигация</h3>
-        <a href="#home">Главная</a>
-        <a href="#about">О компании</a>
-        <a href="#services">Услуги</a>
-        <a href="#advantages">Преимущества</a>
-        <a href="#contact">Контакты</a>
+        <a href="index.html">Главная</a>
+        <a href="about.html">О компании</a>
+        <a href="services.html">Услуги</a>
+        <a href="contacts.html">Контакты</a>
       </div>
 
       <div>

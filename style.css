@@ -264,6 +264,17 @@ h1 {
   align-items: center;
   gap: 55px;
 }
+/* Расположение содержимого страницы «О компании» */
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.about-image {
+  margin-top: 35px;
+}
 
 .about-text p {
   margin: 16px 0;
@@ -531,4 +542,135 @@ h1 {
     height: 80px;
     border-radius: 14px;
   }
+}
+/* Заголовки внутренних страниц */
+.page-hero {
+  padding: 75px 0;
+  background: linear-gradient(110deg, #142d4b, #315b80);
+  color: #ffffff;
+}
+
+.page-hero h1 {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.page-hero p {
+  font-size: 17px;
+  color: #e0eaf5;
+  max-width: 700px;
+}
+
+/* Адаптация заголовков внутренних страниц */
+@media (max-width: 650px) {
+  .page-hero {
+    padding: 55px 0;
+  }
+
+  .page-hero h1 {
+    font-size: 30px;
+  }
+
+  .page-hero p {
+    font-size: 15px;
+  }
+}
+/* Расположение элементов на странице «О компании» */
+.about-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.about-text .button {
+  align-self: center;
+  margin-top: 20px;
+}
+
+/* Расстояние между описанием компании и услугами */
+.about.section {
+  padding-bottom: 35px;
+}
+
+.about.section + .section {
+  padding-top: 35px;
+}
+/* Заключительный блок страницы «Услуги» */
+.services-cta {
+  text-align: center;
+}
+
+.services-cta p {
+  max-width: 700px;
+  margin: 15px auto 25px;
+}
+
+.services-cta .button {
+  display: inline-block;
+}
+/* Подвал внутренних страниц без навигации */
+.footer-grid-simple {
+  grid-template-columns: 2fr 1fr;
+}
+
+.footer-grid-simple + .footer-bottom {
+  text-align: center;
+}
+/* Исправления мобильной версии внутренних страниц */
+@media (max-width: 650px) {
+
+  /* Фотография на странице «О компании» */
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .about-image {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .about-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  /* Кнопка «Обсудить сотрудничество» */
+  .about-text {
+    align-items: stretch;
+  }
+
+  .about-text .button {
+    align-self: center;
+    white-space: nowrap;
+    width: max-content;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  /* Мобильный подвал внутренних страниц */
+  .footer-grid-simple {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .footer-info,
+  .footer-contacts {
+    width: 100%;
+  }
+
+  .footer-bottom {
+    text-align: center;
+  }
+}
+.about-button {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+}
+
+.about-button .button {
+  white-space: nowrap;
 }

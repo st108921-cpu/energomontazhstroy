@@ -2,61 +2,69 @@
 const menuToggle = document.getElementById("menuToggle");
 const navigation = document.getElementById("navigation");
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = navigation.classList.toggle("active");
-  menuToggle.setAttribute("aria-expanded", isOpen);
-});
-
-// Закрытие меню после выбора раздела
-navigation.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navigation.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
+if (menuToggle && navigation) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("active");
+    menuToggle.setAttribute("aria-expanded", isOpen);
   });
-});
 
-// Демонстрационная обработка формы
+  // Закрытие меню после выбора раздела
+  navigation.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navigation.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
 // Отправка заявок через Formspree
 const contactForm = document.getElementById("contactForm");
 const formNote = document.getElementById("formNote");
 
-contactForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
+if (contactForm && formNote) {
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-  formNote.textContent = "Отправляем заявку...";
-  formNote.style.color = "#19385e";
+    formNote.textContent = "Отправляем заявку...";
+    formNote.style.color = "#19385e";
 
-  try {
-    const response = await fetch(contactForm.action, {
-      method: "POST",
-      body: new FormData(contactForm),
-      headers: {
-        Accept: "application/json"
+    try {
+      const response = await fetch(contactForm.action, {
+        method: "POST",
+        body: new FormData(contactForm),
+        headers: {
+          Accept: "application/json"
+        }
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.ok) {
+        formNote.textContent =
+          "Спасибо! Ваша заявка успешно отправлена.";
+        formNote.style.color = "green";
+
+        contactForm.reset();
+      } else {
+        formNote.textContent =
+          "Не удалось отправить заявку. Попробуйте ещё раз.";
+        formNote.style.color = "red";
       }
-    });
-
-    const result = await response.json();
-console.log("Ответ Formspree:", result);
-
-if (response.ok && result.ok) {
+    } catch (error) {
       formNote.textContent =
-        "Спасибо! Ваша заявка успешно отправлена.";
-      formNote.style.color = "green";
-
-      contactForm.reset();
-    } else {
-      formNote.textContent =
-        "Не удалось отправить заявку. Попробуйте ещё раз.";
+        "Ошибка соединения. Проверьте интернет и попробуйте снова.";
       formNote.style.color = "red";
     }
-  } catch (error) {
-    formNote.textContent =
-      "Ошибка соединения. Проверьте интернет и попробуйте снова.";
-    formNote.style.color = "red";
-  }
-});
+  });
+}
+
 // Загрузка услуг из JSON-файла
 async function loadServices() {
+  const servicesContainer = document.getElementById("servicesList");
+
+  // Если на странице нет блока для услуг, ничего не делаем
+  if (!servicesContainer) return;
+
   try {
     const response = await fetch("services.json");
 
@@ -65,8 +73,6 @@ async function loadServices() {
     }
 
     const services = await response.json();
-
-    const servicesContainer = document.querySelector(".services-grid");
 
     servicesContainer.innerHTML = services.map((service) => `
       <article class="service-card">
@@ -80,6 +86,8 @@ async function loadServices() {
 
   } catch (error) {
     console.error("Ошибка загрузки услуг:", error);
+    servicesContainer.innerHTML =
+      "<p>Не удалось загрузить услуги. Попробуйте обновить страницу.</p>";
   }
 }
 
